@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { BadgeCheck, ExternalLink, Star } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, BadgeCheck, ExternalLink, Star } from "lucide-react";
 import { useCopy } from "@/config/copy";
 import { RECENSIONI } from "@/config/site";
 import { useRevealOnce } from "@/hooks/peak";
@@ -19,7 +20,11 @@ const Stars = ({ n }: { n: number }) => (
  * Recensioni vere: mostra solo quelle approvate da /admin (tabella `reviews`).
  * Le recensioni nuove arrivano in coda "pending" e compaiono dopo l'approvazione.
  */
-const Reviews = () => {
+/**
+ * compact = versione per la home: voto medio + ultime 3 recensioni + link alla pagina /recensioni.
+ * head = false quando il titolo è già nell'intestazione della pagina.
+ */
+const Reviews = ({ compact = false, head = true }: { compact?: boolean; head?: boolean }) => {
   const { c, lang } = useCopy();
   const r = c.reviews;
   const [list, setList] = useState<Review[]>([]);
@@ -39,7 +44,7 @@ const Reviews = () => {
           .select("id,name,role,text,rating")
           .eq("status", "approved")
           .order("created_at", { ascending: false })
-          .limit(6);
+          .limit(compact ? 3 : 30);
         if (alive && data) setList(data as Review[]);
         const all = await supabase.from("reviews").select("rating").eq("status", "approved").limit(1000);
         if (alive && all.data) setRatings(all.data.map((x: { rating: number }) => x.rating));
@@ -48,7 +53,7 @@ const Reviews = () => {
       }
     })();
     return () => { alive = false; };
-  }, []);
+  }, [compact]);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -88,7 +93,7 @@ const Reviews = () => {
   return (
     <section id="recensioni" aria-labelledby="recensioni-title" className="zone-mid py-24 md:py-32">
       <div className="wrap">
-        <SectionHead id="recensioni" kicker={r.kicker} quota={2650} title={r.title} intro={r.intro} />
+        {head && <SectionHead id="recensioni" kicker={r.kicker} quota={2650} title={r.title} intro={compact ? undefined : r.intro} />}
 
         <div className="grid gap-5 lg:grid-cols-12">
           <div className="surface flex flex-col justify-between p-6 lg:col-span-4">
@@ -102,7 +107,7 @@ const Reviews = () => {
               <div className="rounded-xl border border-border p-3"><dt className="text-muted-foreground">{r.five}</dt><dd className="font-display text-2xl font-extrabold">{total ? `${pct5}%` : "0%"}</dd></div>
             </dl>
           </div>
-          <div className="surface p-6 lg:col-span-8">
+          {!compact && <div className="surface p-6 lg:col-span-8">
             <h3 className="font-display text-xl font-extrabold">{r.chartTitle}</h3>
             {total === 0 && <p className="mt-2 text-sm text-muted-foreground">{r.chartNone}</p>}
             <ul className="mt-4 space-y-3" aria-label={r.chartTitle}>
@@ -116,14 +121,23 @@ const Reviews = () => {
                 </li>
               ))}
             </ul>
-          </div>
+          </div>}
+          {compact && (
+            <div className="surface flex flex-col justify-between gap-6 p-6 lg:col-span-8">
+              <p className="text-lg text-muted-foreground">{r.intro}</p>
+              <Link to="/recensioni" className="explore-link inline-flex self-start">
+                <span>{c.pages.teaser.reviewsLink}</span>
+                <ArrowUpRight aria-hidden className="h-5 w-5" />
+              </Link>
+            </div>
+          )}
         </div>
 
-        <ul className="mt-5 flex flex-wrap gap-2" aria-label={r.stepsTitle}>
+        {!compact && <ul className="mt-5 flex flex-wrap gap-2" aria-label={r.stepsTitle}>
           {r.trust.map((t: string) => (
             <li key={t} className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm"><BadgeCheck aria-hidden className="h-4 w-4 text-[hsl(var(--cyan))]" />{t}</li>
           ))}
-        </ul>
+        </ul>}
 
         <div className="mt-8">
         {list.length > 0 ? (
@@ -148,6 +162,7 @@ const Reviews = () => {
         )}
         </div>
 
+        {!compact && <>
         <div className="surface mt-8 p-6 md:p-8">
           <h3 className="font-display text-2xl font-extrabold">{r.stepsTitle}</h3>
           <ol className="mt-5 grid gap-4 md:grid-cols-3">
@@ -240,6 +255,7 @@ const Reviews = () => {
             </button>
           </form>
         </div>
+        </>}
       </div>
     </section>
   );

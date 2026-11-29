@@ -33,7 +33,6 @@ const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const clicks = useRef<number[]>([]);
   const { pathname } = useLocation();
-  const base = pathname === "/" ? "" : "/";
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
@@ -59,14 +58,13 @@ const Header = () => {
   };
 
   const links = [
-    { id: "servizi", label: c.nav.servizi },
-    { id: "lavori", label: c.nav.lavori },
-    { id: "recensioni", label: c.nav.recensioni },
-    { id: "portfolio", label: "Portfolio", href: "/portfolio" },
-    { id: "prezzi", label: c.nav.prezzi },
-    { id: "chi-sono", label: c.nav.chi },
-    { id: "contatti", label: c.nav.contatti },
+    { to: "/servizi", label: c.nav.servizi },
+    { to: "/portfolio", label: c.nav.portfolio },
+    { to: "/prezzi", label: c.nav.prezzi },
+    { to: "/chi-sono", label: c.nav.chi },
+    { to: "/contatti", label: c.nav.contatti },
   ];
+  const isActive = (to: string) => pathname === to || pathname.startsWith(`${to}/`);
 
   return (
     <>
@@ -87,10 +85,10 @@ const Header = () => {
           <nav aria-label={c.nav.nav} className="hidden lg:block">
             <ul className="flex items-center gap-7">
               {links.map((l) => (
-                <li key={l.id}>
-                  <a href={"href" in l && l.href ? l.href : `${base}#${l.id}`} className="nav-link text-[15px] font-medium">
+                <li key={l.to}>
+                  <Link to={l.to} aria-current={isActive(l.to) ? "page" : undefined} className={`nav-link text-[15px] ${isActive(l.to) ? "font-bold" : "font-medium"}`}>
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -123,14 +121,15 @@ const Header = () => {
           <nav id="menu-mobile" aria-label={c.nav.nav} className="zone-snow border-t border-border lg:hidden">
             <ul className="wrap flex flex-col py-4">
               {links.map((l) => (
-                <li key={l.id}>
-                  <a
-                    href={"href" in l && l.href ? l.href : `${base}#${l.id}`}
+                <li key={l.to}>
+                  <Link
+                    to={l.to}
                     onClick={() => setOpen(false)}
-                    className="block py-3 font-display text-3xl font-extrabold uppercase tracking-tight"
+                    aria-current={isActive(l.to) ? "page" : undefined}
+                    className={`block py-3 font-display text-3xl font-extrabold uppercase tracking-tight ${isActive(l.to) ? "text-[hsl(var(--glacier-700))]" : ""}`}
                   >
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
               <li className="pt-3 sm:hidden">

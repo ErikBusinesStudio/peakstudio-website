@@ -48,12 +48,12 @@ const IdeaNetwork = ({ labels }: { labels: string[] }) => {
   );
 };
 
-const Me = () => {
+const Me = ({ head = true }: { head?: boolean }) => {
   const { c } = useCopy();
   return (
     <section id="chi-sono" aria-labelledby="chi-sono-title" className="zone-deep relative py-24 md:py-32">
       <div className="wrap">
-        <SectionHead id="chi-sono" kicker={c.me.kicker} quota={3300} title={c.me.title} />
+        {head && <SectionHead id="chi-sono" kicker={c.me.kicker} quota={3300} title={c.me.title} />}
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="me-lead">{c.me.lead}</p>

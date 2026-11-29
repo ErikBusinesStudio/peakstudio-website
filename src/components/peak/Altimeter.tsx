@@ -15,6 +15,9 @@ const Altimeter = () => {
   const [active, setActive] = useState(0);
   const [menu, setMenu] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
+  // solo i campi presenti nella pagina (la home non ha più tutte le sezioni)
+  const [campi, setCampi] = useState<(typeof CAMPI)[number][]>([...CAMPI]);
+  const keyRef = useRef("");
 
   useEffect(() => {
     let raf = 0;
@@ -23,15 +26,17 @@ const Altimeter = () => {
       const mid = window.innerHeight * 0.4;
       let idx = 0;
       let q = 0;
-      for (let i = 0; i < CAMPI.length; i++) {
-        const el = document.getElementById(CAMPI[i].id);
-        if (!el) continue;
+      const list = CAMPI.filter((cp) => document.getElementById(cp.id));
+      const key = list.map((cp) => cp.id).join();
+      if (key !== keyRef.current) { keyRef.current = key; setCampi(list); }
+      for (let i = 0; i < list.length; i++) {
+        const el = document.getElementById(list[i].id)!;
         const r = el.getBoundingClientRect();
         if (r.top <= mid) {
           idx = i;
-          const next = CAMPI[i + 1];
+          const next = list[i + 1];
           const f = Math.min(1, Math.max(0, (mid - r.top) / Math.max(1, r.height)));
-          q = CAMPI[i].quota + (next ? (next.quota - CAMPI[i].quota) * f : 0);
+          q = list[i].quota + (next ? (next.quota - list[i].quota) * f : 0);
         }
       }
       setActive(idx);
@@ -40,9 +45,10 @@ const Altimeter = () => {
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(calc); };
     calc();
+    const late = window.setTimeout(calc, 1500); // sezioni caricate in ritardo (recensioni)
     window.addEventListener("scroll", on, { passive: true });
     window.addEventListener("resize", on);
-    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
+    return () => { window.clearTimeout(late); window.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
   }, []);
 
   // chiude il menù mobile con Esc o toccando fuori
@@ -69,7 +75,7 @@ const Altimeter = () => {
             {/* binario + avanzamento */}
             <span aria-hidden className="absolute bottom-3 right-[5px] top-3 w-px bg-border" />
             <span aria-hidden className="absolute right-[4px] top-3 w-[3px] rounded-full bg-[hsl(var(--cyan))] transition-[height] duration-300 motion-reduce:transition-none" style={{ height: `calc((100% - 1.5rem) * ${progress / 100})` }} />
-            {CAMPI.map((cp, i) => {
+            {campi.map((cp, i) => {
               const on = i === active;
               const passed = i < active;
               return (
@@ -111,7 +117,7 @@ const Altimeter = () => {
       <div ref={boxRef} className="alt-mobile fixed bottom-4 right-4 z-40 xl:hidden">
         {menu && (
           <ul id="altimeter-menu" className="zone-deep mb-2 max-h-[60vh] w-56 overflow-auto rounded-2xl border border-border p-2 shadow-2xl" style={{ backgroundColor: "hsl(var(--deep-900) / 0.96)" }}>
-            {CAMPI.map((cp, i) => (
+            {campi.map((cp, i) => (
               <li key={cp.id}>
                 <button
                   type="button"
@@ -136,7 +142,7 @@ const Altimeter = () => {
           style={{ backgroundColor: "hsl(var(--deep-900) / 0.94)" }}
         >
           <span aria-hidden className="h-2 w-2 rotate-45 bg-[hsl(var(--cyan))]" />
-          {CAMPI[active].label[lang]}
+          {campi[active]?.label[lang]}
           <ChevronUp aria-hidden className={`h-4 w-4 transition-transform motion-reduce:transition-none ${menu ? "rotate-180" : ""}`} />
         </button>
       </div>

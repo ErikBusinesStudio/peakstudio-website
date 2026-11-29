@@ -5,7 +5,7 @@ import { useReducedMotion, useScrollProgress } from "@/hooks/peak";
 import SectionHead from "./SectionHead";
 
 /** "La cordata": la corda si disegna con lo scroll e accende i tre campi. */
-const Process = () => {
+const Process = ({ head = true }: { head?: boolean }) => {
   const { c } = useCopy();
   const ref = useRef<HTMLElement>(null);
   const line = useRef<HTMLDivElement>(null);
@@ -34,7 +34,7 @@ const Process = () => {
   return (
     <section ref={ref} id="processo" aria-labelledby="processo-title" className="zone-snow relative py-24 md:py-32">
       <div className="wrap">
-        <SectionHead id="processo" kicker={c.process.kicker} quota={1900} title={c.process.title} />
+        {head && <SectionHead id="processo" kicker={c.process.kicker} quota={1900} title={c.process.title} />}
         <div ref={line} className="relative">
           <svg viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden className="absolute left-0 right-0 top-6 hidden h-[120px] w-full md:block">
             <path d="M80 60 C 250 0, 350 120, 500 60 S 760 0, 920 60" fill="none" stroke="hsl(var(--border))" strokeWidth="3" strokeDasharray="6 8" />

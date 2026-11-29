@@ -57,7 +57,7 @@ const SiteBuild = ({ p, layers }: { p: number; layers: string[] }) => {
   );
 };
 
-const Thaw = () => {
+const Thaw = ({ head = true }: { head?: boolean }) => {
   const { c } = useCopy();
   const ref = useRef<HTMLElement>(null);
   const p = useScrollProgress(ref, "pass");
@@ -72,7 +72,7 @@ const Thaw = () => {
   return (
     <section ref={ref} id="disgelo" aria-labelledby="disgelo-title" className="zone-ice relative py-24 md:py-32">
       <div className="wrap">
-        <SectionHead id="disgelo" kicker={c.thaw.kicker} quota={900} title={c.thaw.title} intro={c.thaw.intro} />
+        {head && <SectionHead id="disgelo" kicker={c.thaw.kicker} quota={900} title={c.thaw.title} intro={c.thaw.intro} />}
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="surface space-y-8 p-6 md:p-10 lg:col-span-7">
             <Slider label={c.thaw.a} value={a} min={0} max={100} onChange={set(setA)} />

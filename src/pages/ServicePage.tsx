@@ -25,7 +25,7 @@ const ServicePage = () => {
       { "@type": "Service", name: s.titolo[lang], description: d.sub[lang], provider: { "@id": "https://peakstudio.click/#business" }, areaServed: [{ "@type": "AdministrativeArea", name: "Provincia di Varese" }, { "@type": "Country", name: "Italia" }], url: `https://peakstudio.click/servizi/${s.id}` },
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Peak Studio", item: "https://peakstudio.click/" },
-        { "@type": "ListItem", position: 2, name: lang === "en" ? "Services" : "Servizi", item: "https://peakstudio.click/#servizi" },
+        { "@type": "ListItem", position: 2, name: lang === "en" ? "Services" : "Servizi", item: "https://peakstudio.click/servizi" },
         { "@type": "ListItem", position: 3, name: s.titolo[lang], item: `https://peakstudio.click/servizi/${s.id}` },
       ] },
     ],
@@ -53,7 +53,7 @@ const ServicePage = () => {
             <nav aria-label="Breadcrumb" className="hud mb-8 flex flex-wrap items-center gap-2 text-muted-foreground">
               <Link to="/" className="underline-offset-4 hover:underline">{t.home}</Link>
               <span aria-hidden>/</span>
-              <Link to="/#servizi" className="underline-offset-4 hover:underline">{t.crumb}</Link>
+              <Link to="/servizi" className="underline-offset-4 hover:underline">{t.crumb}</Link>
               <span aria-hidden>/</span>
               <span aria-current="page">{s.titolo[lang]}</span>
             </nav>
@@ -228,7 +228,7 @@ const ServicePage = () => {
           <div className="wrap">
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <p className="kicker">08 · {t.related}</p>
-              <Link to="/#servizi" className="explore-link"><ArrowLeft aria-hidden className="h-5 w-5" /><span>{t.back}</span></Link>
+              <Link to="/servizi" className="explore-link"><ArrowLeft aria-hidden className="h-5 w-5" /><span>{t.back}</span></Link>
             </div>
             <ul className="grid gap-5 md:grid-cols-3">
               {d.correlati.map((rid) => {

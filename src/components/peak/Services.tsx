@@ -51,13 +51,14 @@ export const ServiceCard = ({ id, i, title, desc, img, cta, big = false }: { id:
   );
 };
 
-const Services = () => {
+/** more = link alla pagina /servizi (solo in home). */
+const Services = ({ head = true, more = false }: { head?: boolean; more?: boolean }) => {
   const { c, lang } = useCopy();
   return (
     <section id="servizi" aria-labelledby="servizi-title" className="zone-ice-2 relative py-24 md:py-32">
       <div aria-hidden className="tech-grid" />
       <div className="wrap relative">
-        <SectionHead id="servizi" kicker={c.services.kicker} quota={1400} title={c.services.title} intro={c.services.intro} />
+        {head && <SectionHead id="servizi" kicker={c.services.kicker} quota={1400} title={c.services.title} intro={c.services.intro} />}
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {SERVIZI.map((s, i) => (
             <li key={s.id} className={`flex ${i < 2 ? "lg:col-span-3" : i < 4 ? "lg:col-span-2" : i === 4 ? "lg:col-span-2" : "sm:col-span-2 lg:col-span-6"}`}>
@@ -65,6 +66,12 @@ const Services = () => {
             </li>
           ))}
         </ul>
+        {more && (
+          <Link to="/servizi" className="explore-link mt-10 inline-flex">
+            <span>{c.pages.teaser.servicesLink}</span>
+            <ArrowUpRight aria-hidden className="h-5 w-5" />
+          </Link>
+        )}
       </div>
     </section>
   );

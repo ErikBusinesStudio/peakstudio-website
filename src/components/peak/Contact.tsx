@@ -6,7 +6,7 @@ import { CONTATTI, whatsappUrl } from "@/config/site";
 import { isValidReach } from "@/lib/contact";
 import SectionHead from "./SectionHead";
 
-const Contact = () => {
+const Contact = ({ head = true }: { head?: boolean }) => {
   const { c } = useCopy();
   const [f, setF] = useState({ name: "", reach: "", business: "", message: "", privacy: false });
   const [tipo, setTipo] = useState("");
@@ -42,7 +42,7 @@ const Contact = () => {
       <div aria-hidden className="stars" />
       {/* titolo a tutta larghezza sopra la griglia: il modulo non può più coprirlo */}
       <div className="wrap relative">
-        <SectionHead id="contatti" kicker={c.contact.kicker} quota={4000} title={c.contact.title} intro={c.contact.intro} />
+        {head && <SectionHead id="contatti" kicker={c.contact.kicker} quota={4000} title={c.contact.title} intro={c.contact.intro} />}
       </div>
       <div className="wrap relative grid gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="space-y-6 lg:col-span-4">

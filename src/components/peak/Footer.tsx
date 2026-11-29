@@ -61,7 +61,7 @@ const Footer = () => {
   return (
     <footer className="zone-deep border-t border-border py-12">
       <div className="wrap grid gap-8 md:grid-cols-12 md:items-center">
-        <div className="md:col-span-5">
+        <div className="md:col-span-4">
           <img src={logoLight} alt="Peak Studio" width={320} height={136} loading="lazy" className="h-10 w-auto" />
           <p className="mt-4 text-sm text-muted-foreground">
             {DATI_LEGALI.ditta}
@@ -70,14 +70,28 @@ const Footer = () => {
             <a href={`mailto:${CONTATTI.email}`} className="inline-block py-2 underline underline-offset-4">{CONTATTI.email}</a> · <a href={`tel:${CONTATTI.telefono.replace(/\s/g, "")}`} className="inline-block py-2 underline underline-offset-4">{CONTATTI.telefono}</a>
           </p>
         </div>
-        <nav aria-label="Legal" className="md:col-span-3">
-          <ul className="flex gap-6">
+        <nav aria-label={c.nav.pagine} className="md:col-span-3">
+          <ul className="grid grid-cols-2 gap-x-6 text-sm">
+            {[
+              { to: "/servizi", l: c.nav.servizi },
+              { to: "/portfolio", l: c.nav.portfolio },
+              { to: "/prezzi", l: c.nav.prezzi },
+              { to: "/chi-sono", l: c.nav.chi },
+              { to: "/recensioni", l: c.nav.recensioni },
+              { to: "/contatti", l: c.nav.contatti },
+            ].map((x) => (
+              <li key={x.to}><Link to={x.to} className="inline-block py-2 underline-offset-4 hover:underline">{x.l}</Link></li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label="Legal" className="md:col-span-2">
+          <ul className="flex flex-wrap gap-x-6 text-sm">
             <li><Link to="/privacy" className="inline-block py-2 underline underline-offset-4">{c.footer.privacy}</Link></li>
             <li><Link to="/cookie" className="inline-block py-2 underline underline-offset-4">{c.footer.cookie}</Link></li>
             <li><Link to="/admin/login" rel="nofollow" className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs text-muted-foreground hover:text-foreground"><Lock aria-hidden className="h-3 w-3" />{c.footer.admin}</Link></li>
           </ul>
         </nav>
-        <div className="md:col-span-4">
+        <div className="md:col-span-3">
           <MountainOfTheHour />
         </div>
       </div>

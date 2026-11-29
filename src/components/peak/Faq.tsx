@@ -11,7 +11,7 @@ const ICONS = [Clock, Tag, ClipboardList, Globe, Wrench, ShieldCheck, CreditCard
  * (tempo, prezzo...) così si capisce a colpo d'occhio prima di aprire.
  * Animazioni solo con transizioni CSS: disattivate con prefers-reduced-motion.
  */
-const Faq = () => {
+const Faq = ({ head = true, pick, title }: { head?: boolean; pick?: number[]; title?: string }) => {
   const { c } = useCopy();
   const [open, setOpen] = useState<number | null>(null);
   const listRef = useRef<HTMLUListElement>(null);
@@ -20,10 +20,10 @@ const Faq = () => {
   return (
     <section id="faq" aria-labelledby="faq-title" className="zone-deep border-t border-border py-24 md:py-32">
       <div className="wrap max-w-4xl">
-        <SectionHead id="faq" kicker={c.faq.kicker} quota={3700} title={c.faq.title} />
+        {head && <SectionHead id="faq" kicker={c.faq.kicker} quota={3700} title={title ?? c.faq.title} />}
         <ul ref={listRef} className="space-y-3">
-          {c.faq.items.map((f, i) => {
-            const Icon = ICONS[i % ICONS.length];
+          {c.faq.items.map((f, idx) => ({ f, idx })).filter(({ idx }) => !pick || pick.includes(idx)).map(({ f, idx }, i) => {
+            const Icon = ICONS[idx % ICONS.length];
             const isOpen = open === i;
             return (
               <li key={f.q} style={{ transitionDelay: `${i * 60}ms` }} className={`reveal ${shown ? "is-in" : ""}`}>

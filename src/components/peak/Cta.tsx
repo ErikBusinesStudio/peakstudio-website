@@ -1,4 +1,5 @@
 import { MouseEvent, ReactNode, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useCopy } from "@/config/copy";
 import { isFinePointer, scrollToId, useReducedMotion } from "@/hooks/peak";
@@ -7,13 +8,16 @@ type Props = { kind: "primary" | "secondary"; className?: string };
 
 /**
  * Le uniche due CTA del sito.
- * primary → scorre al modulo contatti · secondary → scorre ai lavori.
+ * primary → scorre ai contatti della pagina, o apre /contatti
+ * secondary → scorre ai lavori della home, o apre /portfolio
  */
 const Cta = ({ kind, className = "" }: Props) => {
   const { c } = useCopy();
   const ref = useRef<HTMLAnchorElement>(null);
   const reduced = useReducedMotion();
+  const navigate = useNavigate();
   const target = kind === "primary" ? "contatti" : "lavori";
+  const page = kind === "primary" ? "/contatti" : "/portfolio";
 
   const onMove = (e: MouseEvent) => {
     if (reduced || !isFinePointer() || !ref.current) return;
@@ -27,9 +31,9 @@ const Cta = ({ kind, className = "" }: Props) => {
   };
   const onClick = (e: MouseEvent) => {
     e.preventDefault();
-    // fuori dalla home: torna alla home sulla sezione giusta
+    // la sezione non è in questa pagina: apro la pagina dedicata
     if (!document.getElementById(target)) {
-      window.location.assign(`/#${target}`);
+      navigate(page);
       return;
     }
     const el = ref.current;
@@ -46,7 +50,7 @@ const Cta = ({ kind, className = "" }: Props) => {
   return (
     <a
       ref={ref}
-      href={`#${target}`}
+      href={page}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
       onClick={onClick}

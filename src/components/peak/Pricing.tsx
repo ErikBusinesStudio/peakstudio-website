@@ -11,7 +11,7 @@ const ADDON_ICONS: Record<string, typeof Check> = {
   prenotazioni: CalendarCheck, moduli: ClipboardList, automazioni: Workflow,
 };
 
-const Pricing = () => {
+const Pricing = ({ head = true }: { head?: boolean }) => {
   const { c, lang } = useCopy();
   const [plan, setPlan] = useState("business");
   const [open, setOpen] = useState(false);
@@ -24,7 +24,7 @@ const Pricing = () => {
     <section id="prezzi" aria-labelledby="prezzi-title" className="zone-mid relative py-24 md:py-32">
       <div aria-hidden className="tech-grid" />
       <div className="wrap relative">
-        <SectionHead id="prezzi" kicker={c.pricing.kicker} quota={2900} title={c.pricing.title} intro={c.pricing.intro} />
+        {head && <SectionHead id="prezzi" kicker={c.pricing.kicker} quota={2900} title={c.pricing.title} intro={c.pricing.intro} />}
         <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-5">
           {PIANI.map((p) => (
             <li key={p.id} className={`surface relative flex min-w-0 flex-col p-6 md:p-8 xl:p-6 ${p.consigliato ? "ring-2 ring-[hsl(var(--cyan))]" : ""}`}>
