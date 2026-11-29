@@ -278,6 +278,19 @@ export const COPY = {
         formLink: "Compila il modulo",
         whatsapp: "Scrivimi su WhatsApp",
       },
+      esplora: {
+        kicker: "Sentieri",
+        title: "Esplora",
+        intro: "Strumenti e pagine utili, a un clic.",
+        items: [
+          { to: "/prezzi#disgelo", t: "Calcolatore", d: "Quanto vale farti trovare online? Sposta i cursori e scoprilo." },
+          { to: "/prezzi#preventivo", t: "Componi il preventivo", d: "Scegli un piano, aggiungi ciò che ti serve e vedi il totale." },
+          { to: "/servizi#processo", t: "Come lavoro", d: "Dal primo messaggio al sito online, in tre passaggi." },
+          { to: "/portfolio", t: "Tutti i progetti", d: "Siti reali, consegnati e online, con ricerca e filtri." },
+          { to: "/chi-sono", t: "Chi sono", d: "Chi c'è dietro Peak Studio e come ragiono." },
+          { to: "/contatti#faq", t: "Domande frequenti", d: "Tempi, costi, dominio, manutenzione e pagamenti." },
+        ],
+      },
       next: {
         title: "Ne parliamo?",
         text: "Raccontami cosa ti serve: ti rispondo personalmente con un preventivo chiaro.",
@@ -557,6 +570,19 @@ export const COPY = {
         endText: "Tell me what you need: I'll reply personally with a clear quote.",
         formLink: "Fill in the form",
         whatsapp: "Message me on WhatsApp",
+      },
+      esplora: {
+        kicker: "Trails",
+        title: "Explore",
+        intro: "Useful tools and pages, one click away.",
+        items: [
+          { to: "/prezzi#disgelo", t: "Calculator", d: "What is being found online worth? Move the sliders and see." },
+          { to: "/prezzi#preventivo", t: "Build your quote", d: "Pick a plan, add what you need and see the total." },
+          { to: "/servizi#processo", t: "How I work", d: "From the first message to your site going live, in three steps." },
+          { to: "/portfolio", t: "All projects", d: "Real sites, delivered and live, with search and filters." },
+          { to: "/chi-sono", t: "About", d: "Who's behind Peak Studio and how I think." },
+          { to: "/contatti#faq", t: "FAQ", d: "Timing, costs, domain, maintenance and payments." },
+        ],
       },
       next: {
         title: "Shall we talk?",

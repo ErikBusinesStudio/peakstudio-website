@@ -14,7 +14,7 @@ const ADDON_ICONS: Record<string, typeof Check> = {
 const Pricing = ({ head = true }: { head?: boolean }) => {
   const { c, lang } = useCopy();
   const [plan, setPlan] = useState("business");
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(() => typeof window !== "undefined" && window.location.hash === "#preventivo");
   const [sel, setSel] = useState<string[]>([]);
   const toggle = (id: string) => setSel((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
   const { totale, daDefinire } = totalePreventivo(plan, sel);
@@ -58,7 +58,7 @@ const Pricing = ({ head = true }: { head?: boolean }) => {
         </ul>
 
         {/* Componi il preventivo */}
-        <div className="surface mt-8 overflow-hidden">
+        <div id="preventivo" className="surface mt-8 scroll-mt-24 overflow-hidden">
           <button type="button" aria-expanded={open} aria-controls="builder-panel" onClick={() => setOpen((o) => !o)} className="flex w-full items-center justify-between gap-4 p-6 text-left md:px-10">
             <span>
               <span className="block font-display text-2xl font-extrabold tracking-tight md:text-3xl">{c.pricing.builder}</span>

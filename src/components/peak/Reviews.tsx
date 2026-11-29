@@ -31,7 +31,7 @@ const Reviews = ({ compact = false, head = true }: { compact?: boolean; head?: b
   const [ratings, setRatings] = useState<number[]>([]);
   const [f, setF] = useState({ name: "", role: "", text: "", rating: 5, consent: false, trap: "" });
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "error" | "invalid">("idle");
-  const gridRef = useRef<HTMLUListElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
   const shown = useRevealOnce(gridRef);
 
   useEffect(() => {
@@ -91,7 +91,7 @@ const Reviews = ({ compact = false, head = true }: { compact?: boolean; head?: b
   const input = "mt-1.5 w-full rounded-xl border border-border bg-background/60 px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--cyan))]";
 
   return (
-    <section id="recensioni" aria-labelledby="recensioni-title" className="zone-mid py-24 md:py-32">
+    <section id="recensioni" aria-labelledby="recensioni-title" className={`zone-mid ${compact ? "pb-10 pt-20 md:pb-12 md:pt-28" : "py-24 md:py-32"}`}>
       <div className="wrap">
         {head && <SectionHead id="recensioni" kicker={r.kicker} quota={2650} title={r.title} intro={compact ? undefined : r.intro} />}
 
@@ -139,9 +139,9 @@ const Reviews = ({ compact = false, head = true }: { compact?: boolean; head?: b
           ))}
         </ul>}
 
-        <div className="mt-8">
+        <div ref={gridRef} className="mt-8">
         {list.length > 0 ? (
-          <ul ref={gridRef} className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {list.map((x, i) => (
               <li
                 key={x.id}
@@ -157,7 +157,7 @@ const Reviews = ({ compact = false, head = true }: { compact?: boolean; head?: b
               </li>
             ))}
           </ul>
-        ) : (
+        ) : compact ? null : (
           <p className="surface max-w-2xl p-6 text-lg text-muted-foreground">{r.empty}</p>
         )}
         </div>

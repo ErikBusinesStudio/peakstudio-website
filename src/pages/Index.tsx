@@ -6,6 +6,7 @@ import Services from "@/components/peak/Services";
 import Works from "@/components/peak/Works";
 import PricingTeaser from "@/components/peak/PricingTeaser";
 import HomeEnd from "@/components/peak/HomeEnd";
+import Explore from "@/components/peak/Explore";
 import Footer from "@/components/peak/Footer";
 import Altimeter from "@/components/peak/Altimeter";
 import CookieBanner from "@/components/peak/CookieBanner";
@@ -67,6 +68,7 @@ const Index = () => {
           <Reviews compact />
         </Suspense>
         <PricingTeaser />
+        <Explore />
         <Crevasse from="zone-mid" to="zone-deep" />
         <HomeEnd />
       </main>

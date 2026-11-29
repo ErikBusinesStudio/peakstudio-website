@@ -10,7 +10,7 @@ const PricingTeaser = () => {
   const t = c.pages.teaser;
   const piani = PIANI.filter((p) => p.prezzoDa != null).slice(0, 3);
   return (
-    <section id="prezzi" aria-labelledby="prezzi-title" className="zone-mid relative py-24 md:py-32">
+    <section id="prezzi" aria-labelledby="prezzi-title" className="zone-mid relative pb-24 pt-12 md:pb-32 md:pt-16">
       <div aria-hidden className="tech-grid" />
       <div className="wrap relative">
         <SectionHead id="prezzi" kicker={t.pricingKicker} quota={2900} title={t.pricingTitle} intro={t.pricingIntro} />
