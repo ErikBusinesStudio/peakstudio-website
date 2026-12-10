@@ -1,14 +1,14 @@
 import { useRef, useState } from "react";
-import { Clock, CreditCard, Globe, Plus, ShieldCheck, Tag, Wrench, ClipboardList } from "lucide-react";
+import { Clock, CreditCard, Globe, Plus, ShieldCheck, Wrench, ClipboardList } from "lucide-react";
 import { useCopy } from "@/config/copy";
 import { useRevealOnce } from "@/hooks/peak";
 import SectionHead from "./SectionHead";
 
-const ICONS = [Clock, Tag, ClipboardList, Globe, Wrench, ShieldCheck, CreditCard];
+const ICONS = [Clock, ClipboardList, Globe, Wrench, ShieldCheck, CreditCard];
 
 /**
  * Domande a scomparsa: una aperta alla volta, con etichetta-chiave sempre visibile
- * (tempo, prezzo...) così si capisce a colpo d'occhio prima di aprire.
+ * (tempo, dominio...) così si capisce a colpo d'occhio prima di aprire.
  * Animazioni solo con transizioni CSS: disattivate con prefers-reduced-motion.
  */
 const Faq = ({ head = true, pick, title }: { head?: boolean; pick?: number[]; title?: string }) => {

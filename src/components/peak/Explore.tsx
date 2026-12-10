@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Calculator, ClipboardList, HelpCircle, LayoutGrid, Route, UserRound } from "lucide-react";
+import { ArrowUpRight, HelpCircle, LayoutGrid, Route, UserRound } from "lucide-react";
 import { useCopy } from "@/config/copy";
 import SectionHead from "./SectionHead";
 
-const ICONS = [Calculator, ClipboardList, Route, LayoutGrid, UserRound, HelpCircle];
+const ICONS = [Route, LayoutGrid, UserRound, HelpCircle];
 
 /** Scorciatoie della home verso strumenti e sezioni che vivono nelle pagine interne. */
 const Explore = () => {
@@ -13,7 +13,7 @@ const Explore = () => {
     <section id="esplora" aria-labelledby="esplora-title" className="zone-mid relative pb-24 pt-4 md:pb-32">
       <div className="wrap relative">
         <SectionHead id="esplora" kicker={t.kicker} quota={3500} title={t.title} intro={t.intro} />
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2">
           {t.items.map((x, i) => {
             const Icon = ICONS[i % ICONS.length];
             return (

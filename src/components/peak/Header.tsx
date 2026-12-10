@@ -60,7 +60,7 @@ const Header = () => {
   const links = [
     { to: "/servizi", label: c.nav.servizi },
     { to: "/portfolio", label: c.nav.portfolio },
-    { to: "/prezzi", label: c.nav.prezzi },
+    { to: "/recensioni", label: c.nav.recensioni },
     { to: "/chi-sono", label: c.nav.chi },
     { to: "/contatti", label: c.nav.contatti },
   ];

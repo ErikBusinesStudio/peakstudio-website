@@ -75,7 +75,6 @@ const Footer = () => {
             {[
               { to: "/servizi", l: c.nav.servizi },
               { to: "/portfolio", l: c.nav.portfolio },
-              { to: "/prezzi", l: c.nav.prezzi },
               { to: "/chi-sono", l: c.nav.chi },
               { to: "/recensioni", l: c.nav.recensioni },
               { to: "/contatti", l: c.nav.contatti },

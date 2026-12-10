@@ -4,7 +4,6 @@ import Hero from "@/components/peak/Hero";
 import TrustStrip from "@/components/peak/TrustStrip";
 import Services from "@/components/peak/Services";
 import Works from "@/components/peak/Works";
-import PricingTeaser from "@/components/peak/PricingTeaser";
 import HomeEnd from "@/components/peak/HomeEnd";
 import Explore from "@/components/peak/Explore";
 import Footer from "@/components/peak/Footer";
@@ -22,12 +21,12 @@ const Avalanche = lazy(() => import("@/components/peak/fx/Avalanche"));
 const Reviews = lazy(() => import("@/components/peak/Reviews"));
 
 /**
- * Vecchi link alle sezioni che ora hanno una pagina propria (es. /#prezzi inviato su WhatsApp):
+ * Vecchi link alle sezioni che ora hanno una pagina propria (es. /#faq inviato su WhatsApp):
  * li porto alla pagina nuova invece di lasciarli sulla home.
  */
 const VECCHIE_SEZIONI: Record<string, string> = {
-  prezzi: "/prezzi",
-  disgelo: "/prezzi#disgelo",
+  prezzi: "/contatti",
+  disgelo: "/contatti",
   processo: "/servizi#processo",
   "chi-sono": "/chi-sono",
   faq: "/contatti#faq",
@@ -67,7 +66,6 @@ const Index = () => {
         <Suspense fallback={null}>
           <Reviews compact />
         </Suspense>
-        <PricingTeaser />
         <Explore />
         <Crevasse from="zone-mid" to="zone-deep" />
         <HomeEnd />

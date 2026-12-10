@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, BadgeCheck, ExternalLink, Star } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, ExternalLink, PenLine, Quote, Star } from "lucide-react";
 import { useCopy } from "@/config/copy";
 import { RECENSIONI } from "@/config/site";
 import { useRevealOnce } from "@/hooks/peak";
@@ -8,10 +8,10 @@ import SectionHead from "./SectionHead";
 
 type Review = { id: string; name: string; role: string; text: string; rating: number };
 
-const Stars = ({ n }: { n: number }) => (
+const Stars = ({ n, size = "h-4 w-4" }: { n: number; size?: string }) => (
   <span className="flex gap-0.5" aria-hidden>
     {[1, 2, 3, 4, 5].map((i) => (
-      <Star key={i} className={`h-4 w-4 ${i <= n ? "fill-[hsl(var(--cyan))] text-[hsl(var(--cyan))]" : "text-muted-foreground/40"}`} />
+      <Star key={i} className={`${size} ${i <= n ? "fill-[hsl(var(--cyan))] text-[hsl(var(--cyan))]" : "text-muted-foreground/40"}`} />
     ))}
   </span>
 );
@@ -22,6 +22,7 @@ const Stars = ({ n }: { n: number }) => (
  */
 /**
  * compact = versione per la home: voto medio + ultime 3 recensioni + link alla pagina /recensioni.
+ * Senza recensioni approvate non mostra statistiche a zero.
  * head = false quando il titolo è già nell'intestazione della pagina.
  */
 const Reviews = ({ compact = false, head = true }: { compact?: boolean; head?: boolean }) => {
@@ -80,13 +81,14 @@ const Reviews = ({ compact = false, head = true }: { compact?: boolean; head?: b
   const total = ratings.length;
   const dist = [5, 4, 3, 2, 1].map((n) => ({ n, v: ratings.filter((x) => x === n).length }));
   const avg = total ? ratings.reduce((a, b) => a + b, 0) / total : 0;
-  const pct5 = total ? Math.round((dist[0].v / total) * 100) : 0;
   const nf = (n: number) => n.toLocaleString(lang === "en" ? "en-GB" : "it-IT", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
 
   const links = [
     { href: RECENSIONI.google, label: r.google },
     { href: RECENSIONI.trustpilot, label: r.trustpilot },
   ].filter((l) => l.href);
+
+  const initials = (name: string) => name.trim().split(/\s+/).slice(0, 2).map((w) => w.charAt(0)).join("").toUpperCase();
 
   const input = "mt-1.5 w-full rounded-xl border border-border bg-background/60 px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--cyan))]";
 
@@ -95,92 +97,95 @@ const Reviews = ({ compact = false, head = true }: { compact?: boolean; head?: b
       <div className="wrap">
         {head && <SectionHead id="recensioni" kicker={r.kicker} quota={2650} title={r.title} intro={compact ? undefined : r.intro} />}
 
-        <div className="grid gap-5 lg:grid-cols-12">
-          <div className="surface flex flex-col justify-between p-6 lg:col-span-4">
-            <div>
-              <p className="hud text-muted-foreground">{r.avg}</p>
-              <p className="mt-2 font-display text-6xl font-extrabold tracking-tight">{total ? nf(avg) : "0,0"}<span className="text-2xl text-muted-foreground"> / 5</span></p>
-              <div className="mt-3"><Stars n={Math.round(avg)} /></div>
+        {/* riepilogo: compare solo quando c'è almeno un voto, in un'unica fascia */}
+        {total > 0 && (
+          <div className={`surface grid gap-8 p-6 md:p-8 md:items-center ${compact ? "md:grid-cols-[1fr_auto]" : "md:grid-cols-[auto_1fr_auto] md:gap-12"}`}>
+            <div className="flex items-center gap-5">
+              <p className="font-display text-7xl font-extrabold leading-none tracking-tight">{nf(avg)}</p>
+              <div>
+                <p className="sr-only">{r.avg}</p>
+                <Stars n={Math.round(avg)} size="h-5 w-5" />
+                <p className="mt-1.5 text-sm text-muted-foreground">{r.count(total)}</p>
+              </div>
             </div>
-            <dl className="mt-6 grid grid-cols-2 gap-3 text-sm">
-              <div className="rounded-xl border border-border p-3"><dt className="text-muted-foreground">{r.count(total).replace(/^\d+ /, "")}</dt><dd className="font-display text-2xl font-extrabold">{total}</dd></div>
-              <div className="rounded-xl border border-border p-3"><dt className="text-muted-foreground">{r.five}</dt><dd className="font-display text-2xl font-extrabold">{total ? `${pct5}%` : "0%"}</dd></div>
-            </dl>
-          </div>
-          {!compact && <div className="surface p-6 lg:col-span-8">
-            <h3 className="font-display text-xl font-extrabold">{r.chartTitle}</h3>
-            {total === 0 && <p className="mt-2 text-sm text-muted-foreground">{r.chartNone}</p>}
-            <ul className="mt-4 space-y-3" aria-label={r.chartTitle}>
-              {dist.map(({ n, v }) => (
-                <li key={n} className="flex items-center gap-3">
-                  <span className="flex w-14 shrink-0 items-center gap-1 text-sm font-semibold">{n}<Star aria-hidden className="h-4 w-4 fill-[hsl(var(--cyan))] text-[hsl(var(--cyan))]" /></span>
-                  <span className="h-3 flex-1 overflow-hidden rounded-full bg-muted/60" aria-hidden>
-                    <span className="block h-full rounded-full bg-[hsl(var(--cyan))] transition-[width] duration-700" style={{ width: total ? `${(v / total) * 100}%` : "0%" }} />
-                  </span>
-                  <span className="w-8 shrink-0 text-right text-sm tabular-nums">{v}<span className="sr-only"> {r.star(n)}</span></span>
-                </li>
-              ))}
-            </ul>
-          </div>}
-          {compact && (
-            <div className="surface flex flex-col justify-between gap-6 p-6 lg:col-span-8">
-              <p className="text-lg text-muted-foreground">{r.intro}</p>
-              <Link to="/recensioni" className="explore-link inline-flex self-start">
+            {!compact && (
+              <ul className="space-y-1.5" aria-label={r.chartTitle}>
+                {dist.map(({ n, v }) => (
+                  <li key={n} className="flex items-center gap-3 text-sm">
+                    <span className="flex w-8 shrink-0 items-center gap-1 tabular-nums">{n}<Star aria-hidden className="h-3.5 w-3.5 fill-[hsl(var(--cyan))] text-[hsl(var(--cyan))]" /></span>
+                    <span className="h-2 flex-1 overflow-hidden rounded-full bg-muted/60" aria-hidden>
+                      <span className="block h-full rounded-full bg-[hsl(var(--cyan))] transition-[width] duration-700" style={{ width: `${(v / total) * 100}%` }} />
+                    </span>
+                    <span className="w-6 shrink-0 text-right tabular-nums text-muted-foreground">{v}<span className="sr-only"> {r.star(n)}</span></span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {compact ? (
+              <Link to="/recensioni" className="explore-link inline-flex justify-self-start">
                 <span>{c.pages.teaser.reviewsLink}</span>
                 <ArrowUpRight aria-hidden className="h-5 w-5" />
               </Link>
+            ) : (
+              <a href="#scrivi" className="btn btn-primary justify-self-start">
+                <PenLine aria-hidden className="h-5 w-5" />{r.write}
+              </a>
+            )}
+          </div>
+        )}
+
+        <div ref={gridRef} className={total > 0 ? "mt-5" : ""}>
+          {list.length > 0 ? (
+            <ul className="flex flex-wrap justify-center gap-5">
+              {list.map((x, i) => (
+                <li
+                  key={x.id}
+                  style={{ transitionDelay: `${i * 70}ms` }}
+                  className={`reveal ${shown ? "is-in" : ""} surface flex w-full flex-col p-6 md:w-[calc(50%-0.625rem)] md:p-7 lg:w-[calc((100%-2.5rem)/3)]`}
+                >
+                  <div className="flex items-center justify-between">
+                    <p className="sr-only">{r.star(x.rating)}</p>
+                    <Stars n={x.rating} />
+                    <Quote aria-hidden className="h-8 w-8 text-[hsl(var(--cyan))] opacity-50" />
+                  </div>
+                  <blockquote className="mt-4 flex-1 break-words text-base leading-relaxed md:text-lg">{x.text}</blockquote>
+                  <div className="mt-6 flex items-center gap-3 border-t border-border pt-4">
+                    <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[hsl(var(--cyan))] font-display font-extrabold text-[hsl(var(--deep-900))]">{initials(x.name)}</span>
+                    <p className="min-w-0 leading-tight">
+                      <span className="block font-semibold">{x.name}</span>
+                      <span className="mt-1 block text-sm text-muted-foreground">{x.role}</span>
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="surface flex flex-col items-start gap-5 p-6 md:flex-row md:items-center md:justify-between md:p-8">
+              <p className="max-w-xl text-lg text-muted-foreground">{r.empty}</p>
+              {compact ? (
+                <Link to="/recensioni" className="explore-link inline-flex shrink-0">
+                  <span>{r.write}</span>
+                  <ArrowUpRight aria-hidden className="h-5 w-5" />
+                </Link>
+              ) : (
+                <a href="#scrivi" className="btn btn-primary shrink-0"><PenLine aria-hidden className="h-5 w-5" />{r.write}</a>
+              )}
             </div>
           )}
         </div>
 
-        {!compact && <ul className="mt-5 flex flex-wrap gap-2" aria-label={r.stepsTitle}>
-          {r.trust.map((t: string) => (
-            <li key={t} className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm"><BadgeCheck aria-hidden className="h-4 w-4 text-[hsl(var(--cyan))]" />{t}</li>
-          ))}
-        </ul>}
-
-        <div ref={gridRef} className="mt-8">
-        {list.length > 0 ? (
-          <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {list.map((x, i) => (
-              <li
-                key={x.id}
-                style={{ transitionDelay: `${i * 70}ms` }}
-                className={`reveal ${shown ? "is-in" : ""} surface flex flex-col p-6`}
-              >
-                <p className="sr-only">{r.star(x.rating)}</p>
-                <Stars n={x.rating} />
-                <blockquote className="mt-4 flex-1 text-lg">“{x.text}”</blockquote>
-                <p className="mt-5 font-semibold">
-                  {x.name} <span className="font-normal text-muted-foreground">· {x.role}</span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        ) : compact ? null : (
-          <p className="surface max-w-2xl p-6 text-lg text-muted-foreground">{r.empty}</p>
-        )}
-        </div>
-
         {!compact && <>
-        <div className="surface mt-8 p-6 md:p-8">
-          <h3 className="font-display text-2xl font-extrabold">{r.stepsTitle}</h3>
-          <ol className="mt-5 grid gap-4 md:grid-cols-3">
-            {r.steps.map((s: { t: string; d: string }, i: number) => (
-              <li key={s.t} className="rounded-2xl border border-border p-5">
-                <span className="hud text-[hsl(var(--cyan))]">0{i + 1}</span>
-                <p className="mt-1 font-display text-xl font-extrabold">{s.t}</p>
-                <p className="mt-2 text-sm text-muted-foreground">{s.d}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-4 text-sm text-muted-foreground">{r.pending}</p>
-        </div>
+        <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground" aria-label={r.stepsTitle}>
+          {r.trust.map((t: string) => (
+            <li key={t} className="inline-flex items-center gap-2"><BadgeCheck aria-hidden className="h-4 w-4 text-[hsl(var(--cyan))]" />{t}</li>
+          ))}
+        </ul>
 
-        <div className="surface mt-10 grid gap-8 p-6 md:p-8 lg:grid-cols-12">
+        <div id="scrivi" className="surface mt-12 grid scroll-mt-28 gap-8 p-6 md:p-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h3 className="font-display text-2xl font-extrabold">{r.formTitle}</h3>
             <p className="mt-2 text-muted-foreground">{r.formIntro}</p>
+            <p className="mt-3 text-sm text-muted-foreground">{r.pending}</p>
             {links.length > 0 && (
               <div className="mt-6">
                 <p className="hud text-muted-foreground">{r.also}</p>

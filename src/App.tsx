@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { I18nProvider } from "@/contexts/I18nContext";
 import { ContentProvider } from "@/contexts/ContentProvider";
 import Index from "./pages/Index.tsx";
@@ -10,7 +10,6 @@ const Unsubscribe = lazy(() => import("./pages/Unsubscribe.tsx"));
 const Portfolio = lazy(() => import("./pages/Portfolio.tsx"));
 const ServicePage = lazy(() => import("./pages/ServicePage.tsx"));
 const Servizi = lazy(() => import("./pages/Servizi.tsx"));
-const Prezzi = lazy(() => import("./pages/Prezzi.tsx"));
 const ChiSono = lazy(() => import("./pages/ChiSono.tsx"));
 const Recensioni = lazy(() => import("./pages/Recensioni.tsx"));
 const Contatti = lazy(() => import("./pages/Contatti.tsx"));
@@ -57,7 +56,7 @@ const App = () => (
             <Route path="/privacy" element={<Legal kind="privacy" />} />
             <Route path="/cookie" element={<Legal kind="cookie" />} />
             <Route path="/servizi" element={<Servizi />} />
-            <Route path="/prezzi" element={<Prezzi />} />
+            <Route path="/prezzi" element={<Navigate to="/contatti" replace />} />
             <Route path="/chi-sono" element={<ChiSono />} />
             <Route path="/recensioni" element={<Recensioni />} />
             <Route path="/contatti" element={<Contatti />} />
