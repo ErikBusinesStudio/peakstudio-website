@@ -65,7 +65,9 @@ const Footer = () => {
           <img src={logoLight} alt="Peak Studio" width={320} height={136} loading="lazy" className="h-10 w-auto" />
           <p className="mt-4 text-sm text-muted-foreground">
             {DATI_LEGALI.ditta}
+            {DATI_LEGALI.partitaIva && <> · {c.footer.vat} {DATI_LEGALI.partitaIva}</>}
           </p>
+          {DATI_LEGALI.sede && <p className="mt-1 text-sm text-muted-foreground">{DATI_LEGALI.sede}</p>}
           <p className="mt-1 text-sm text-muted-foreground">
             <a href={`mailto:${CONTATTI.email}`} className="inline-block py-2 underline underline-offset-4">{CONTATTI.email}</a> · <a href={`tel:${CONTATTI.telefono.replace(/\s/g, "")}`} className="inline-block py-2 underline underline-offset-4">{CONTATTI.telefono}</a>
           </p>

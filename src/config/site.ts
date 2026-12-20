@@ -34,6 +34,10 @@ export const whatsappUrl = (text?: string) =>
 export const DATI_LEGALI = {
   titolare: "Erik Baraca",
   ditta: "Peak Studio di Erik Baraca",
+  /** Obblighi di trasparenza (D.Lgs. 70/2003 art. 7, DPR 633/72 art. 35). DA COMPILARE: finché sono null non vengono mostrati. */
+  partitaIva: null as string | null,
+  /** Sede dell'attività, es. "Via ..., CAP Comune (VA)". DA COMPILARE: finché è null non viene mostrata. */
+  sede: null as string | null,
   /** Dicitura IVA mostrata sotto i prezzi. DA COMPILARE secondo il tuo regime fiscale. */
   notaIva: { it: "Prezzi indicativi, IVA esclusa se dovuta.", en: "Indicative prices, VAT excluded where applicable." },
 };

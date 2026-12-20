@@ -11,9 +11,10 @@ describe("regole sito Peak Studio", () => {
   it("aggiunta già inclusa nel piano non si paga due volte", () =>
     expect(totalePreventivo("business", ["lingua"])).toEqual({ totale: 790, daDefinire: false }));
   it("Su misura resta a preventivo", () => expect(totalePreventivo("custom", []).daDefinire).toBe(true));
-  it("nessun indirizzo o partita IVA nei dati pubblici", () => {
+  it("indirizzo e partita IVA compaiono solo se compilati di proposito", () => {
     expect("indirizzo" in CONTATTI).toBe(false);
-    expect("piva" in DATI_LEGALI).toBe(false);
+    expect(DATI_LEGALI.partitaIva === null || /^\d{11}$/.test(DATI_LEGALI.partitaIva)).toBe(true);
+    expect(DATI_LEGALI.sede === null || DATI_LEGALI.sede.trim().length > 5).toBe(true);
   });
   it("Business è il piano consigliato", () => expect(PIANI.find((p) => p.consigliato)?.id).toBe("business"));
   it("manutenzione 60 €/mese", () => expect(MANUTENZIONE.prezzoMese).toBe(60));
