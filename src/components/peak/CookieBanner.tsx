@@ -19,8 +19,8 @@ const CookieBanner = () => {
     document.documentElement.dataset.cookie = "open";
     return () => { delete document.documentElement.dataset.cookie; };
   }, [show]);
-  const choose = (v: "accepted" | "rejected") => {
-    try { window.sessionStorage.setItem(KEY, v); } catch { /* ignore */ }
+  const dismiss = () => {
+    try { window.sessionStorage.setItem(KEY, "seen"); } catch { /* ignore */ }
     setShow(false);
   };
   if (!show) return null;
@@ -30,9 +30,8 @@ const CookieBanner = () => {
         {c.cookie.text}{" "}
         <Link to="/cookie" className="font-semibold underline underline-offset-4">{c.cookie.more}</Link>
       </p>
-      <div className="mt-4 flex gap-3">
-        <button type="button" onClick={() => choose("rejected")} className="btn btn-secondary !min-h-[44px] flex-1 !px-4 !text-sm">{c.cookie.reject}</button>
-        <button type="button" onClick={() => choose("accepted")} className="btn btn-primary !min-h-[44px] flex-1 !px-4 !text-sm">{c.cookie.accept}</button>
+      <div className="mt-4 flex">
+        <button type="button" onClick={dismiss} className="btn btn-primary !min-h-[44px] flex-1 !px-4 !text-sm">{c.cookie.accept}</button>
       </div>
     </div>
   );
